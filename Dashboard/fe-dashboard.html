@@ -26,8 +26,6 @@
     .connect-btn.connected{background:rgba(121,228,185,.13);border-color:rgba(121,228,185,.40);color:var(--green);box-shadow:none;opacity:1}
     .topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px}
     .title{font-size:19px;font-weight:760;letter-spacing:-.04em;color:var(--aqua)}
-    .notice{display:none;padding:8px 12px;border:1px solid rgba(248,197,125,.38);background:rgba(248,197,125,.08);color:#f2dcb8;border-radius:12px;font-size:12px}
-    .notice.visible{display:block;position:fixed;top:65px;left:12px;right:12px;z-index:10}
     .dashboard{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;min-height:0}
     .column{display:grid;gap:10px;min-height:0}
     .column.left{grid-template-rows:auto 1fr}
@@ -63,7 +61,7 @@
     .chart-container{position:relative;min-height:0;flex:1}
     .chart-container svg{width:100%;height:100%;display:block;overflow:visible}
     .chart-empty{display:grid;place-items:center;height:100%;color:var(--soft);font-size:12px;text-align:center}
-    .menu-panel{position:fixed;left:12px;top:60px;width:280px;height:auto;max-height:calc(100vh - 72px);z-index:30;transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .2s ease,opacity .2s ease,width .2s ease,visibility .2s;overflow:hidden}
+    .menu-panel{position:fixed;left:12px;top:60px;width:280px;height:auto;max-height:calc(100vh - 72px);z-index:30;transform:translateX(calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .2s ease,opacity .2s ease,visibility .2s;overflow:hidden}
     .menu-panel.open{transform:translateX(0);opacity:1;visibility:visible}
     .drawer-nav{padding:13px}
     .drawer-head{font-size:13px;font-weight:760;padding:1px 4px 12px;border-bottom:1px solid var(--line2);margin-bottom:9px}
@@ -186,7 +184,6 @@
     .detail-row .detail-name{color:var(--muted)}
     .detail-row .detail-value{color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
     .detail-row .detail-value.accent{color:var(--aqua);font-weight:700}
-    .detail-note{font-size:11px;color:var(--soft);padding-top:10px;line-height:1.5}
     .adjust-actions,#settingsPage .toggle-combo{display:flex;align-items:center;justify-content:flex-end;gap:11px}
     .adjust-actions{padding-top:3px}
     .adjust-action-btn.reset{margin-right:auto}
@@ -224,7 +221,7 @@
 #settingsPage .section-card{padding-bottom:25px}
 #settingsPage .block-rule{margin:9px 0 16px}
 #settingsPage .backup-card{margin-bottom:14px}
-#settingsPage .backup-line{display:flex;align-items:center;justify-content:space-between;gap:24px}
+#settingsPage .backup-line{display:flex;align-items:center;justify-content:space-between}
 #settingsPage .backup-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
 #settingsPage .action-btn{height:43px;min-width:146px;font-size:13px;font-weight:730;padding:0 18px}
 #settingsPage .card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:stretch}
@@ -273,7 +270,6 @@
 #settingsPage .field-input[aria-invalid="true"], #settingsPage .calibration-input[aria-invalid="true"]{border-color:var(--red);background:rgba(148,34,65,.12);box-shadow:0 0 0 1px rgba(255,140,158,.16)}
 #settingsPage .validation-feedback{margin-top:12px;padding:10px 12px;border:1px solid rgba(255,140,158,.48);border-radius:9px;color:#ffb2bf;background:rgba(255,140,158,.07);font-size:11px;line-height:1.5}
 #settingsPage .validation-feedback[hidden]{display:none}
-#settingsPage .calibration-actions{gap:10px}
 #settingsPage .source-selector{width:200px;height:38px;max-width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--control-border);border-radius:10px;background:var(--control-bg)}
 #settingsPage .source-choice{font-size:12px}
 #settingsPage .calibration-note{margin-top:11px;color:var(--soft);font-size:11px;line-height:1.5}
@@ -289,8 +285,6 @@
       #settingsPage .card-grid{grid-template-columns:minmax(0,1fr)}
       #settingsPage .calibration-scroll{flex:none;height:340px;min-height:0}
       #settingsPage .field-row{grid-template-columns:minmax(116px,.95fr) minmax(0,1fr);gap:10px}
-      #settingsPage .backup-line{flex-wrap:wrap}
-      #settingsPage .backup-buttons{justify-content:flex-start}
       #settingsPage .backup-buttons .action-btn{flex:1}
     }
     @media(max-width:430px){
@@ -320,7 +314,6 @@
         <button id="connectBtn" class="connect-btn" type="button">Connect</button>
       </div>
     </header>
-    <div id="supportNotice" class="notice"></div>
     <section class="dashboard" id="dashboardPage">
       <div class="column left">
         <article class="surface panel">
@@ -351,7 +344,7 @@
             <div class="row big"><div class="label">Current DDS center</div><div class="value" id="currentCenterValue">N/A</div></div>
             <div class="row"><div class="label">Calibration correction</div><div class="value" id="correctionValue">N/A</div></div>
             <div class="row"><div class="label">Analog calibration</div><div class="value" id="analogStateValue">N/A</div></div>
-            <div class="row"><div class="label" title="Internal AD9832 tuning-frequency correction, before any output-stage multiplication">Digital calibration offset (at DDS)</div><div class="value" id="digitalOffsetValue">N/A</div></div>
+            <div class="row"><div class="label">DDS adjustment</div><div class="value" id="digitalOffsetValue">N/A</div></div>
             <div class="row"><div class="label">Offset limits</div><div class="value" id="offsetLimitsValue">N/A</div></div>
           </div>
         </article>
@@ -442,7 +435,6 @@
             <div class="detail-row"><span class="detail-name">DDS to selected output frequency multiplier</span><span class="detail-value" id="outputMultiplierValue">×2 (provisional)</span></div>
             <div class="detail-row"><span class="detail-name">Minimal step calculation</span><span class="detail-value accent" id="stepCalculationValue">20,000,000 ÷ 2³² × 2 = 0.009313225746 Hz</span></div>
             <div class="detail-row"><span class="detail-name">Hex offset</span><span class="detail-value accent" id="hexOffsetValue" title="Raw signed offset calculation and four-byte payload for 0x2C / 0x2E">0 DDS counts → raw 0 → 0x00000000</span></div>
-            <div class="detail-note" id="detailNote">Offset math uses the divisor and limit read from the connected device. Output-stage multipliers are provisional.</div>
           </div>
         </details>
       </div>
@@ -490,7 +482,7 @@
             <div class="block-actions"><button class="action-btn primary" type="button" data-validate="misc">Save</button></div>
           </section>
           <section class="surface section-card settings-card" aria-labelledby="cpldTitle">
-            <div class="block-title" id="cpldTitle">CPLD Configuration</div><div class="block-rule"></div>
+            <div class="block-title" id="cpldTitle">CPLD configuration</div><div class="block-rule"></div>
             <div class="field-row"><label class="field-label" for="cpldPortB">Port B</label><div class="input-wrap"><input id="cpldPortB" class="field-input mono" type="text" placeholder="0x00" spellcheck="false" autocomplete="off" maxlength="4"></div></div>
             <div class="validation-feedback" id="cpldFeedback" role="alert" hidden></div>
             <div class="block-actions"><button class="action-btn primary" type="button" data-validate="cpld">Save</button></div>
@@ -524,7 +516,7 @@
           </div>
           <div class="calibration-note">Use 16-bit hexadecimal values (0x0000–0xFFFF). Every populated point must contain both columns, with no skipped rows. Rows beyond the active-point count appear as (empty). Save validates the table, writes changed settings, and verifies readback.</div>
           <div class="validation-feedback" id="calibrationFeedback" role="alert" hidden></div>
-          <div class="block-actions calibration-actions"><button class="action-btn primary" type="button" data-validate="calibration">Save</button></div>
+          <div class="block-actions"><button class="action-btn primary" type="button" data-validate="calibration">Save</button></div>
           </section>
         </div>
       </div>
@@ -535,9 +527,9 @@
         <h1 class="about-heading" id="aboutPageTitle">About</h1>
         <div class="about-rule"></div>
         <div class="about-product" id="aboutProduct"></div>
-        <div class="about-row"><span class="about-label">Version</span><span class="about-value">1.0</span></div>
-        <div class="about-row"><span class="about-label">Build</span><time class="about-value" datetime="2026-11-27T09:05:09Z">2026-11-27 09:05:09 GMT</time></div>
-        <div class="about-row"><span class="about-label">GitHub</span><a class="about-value" href="https://github.com/ioccy/rfs-tools" target="_blank" rel="noopener noreferrer">https://github.com/ioccy/rfs-tools</a></div>
+        <div class="about-row"><span class="about-label">Version</span><span class="about-value">1.01</span></div>
+        <div class="about-row"><span class="about-label">Build</span><time class="about-value" datetime="2026-11-29T16:42:29Z">2026-11-29 16:42:29 GMT</time></div>
+        <div class="about-row"><span class="about-label">GitHub</span><a class="about-value" href="https://github.com/ioccy/fe-tools" target="_blank" rel="noopener noreferrer">https://github.com/ioccy/fe-tools</a></div>
         <div class="about-row about-ack-row"><span class="about-value" id="aiAcknowledgement">Application development assisted by OpenAI GPT-6.</span></div>
       </div>
     </section>
@@ -657,7 +649,6 @@
       if(payload.length===8){for(let i=0;i<8;i+=2)if(uintLE(payload,i,2)>4095)throw Error('Invalid ADC reading');}
       else if(payload.length!==4)throw Error('Unexpected ADC response');
     }
-    return payload;
   }
   function calibrationWords(payload,signed=false) {
     if(!payload||payload.length!==81||payload[0]!==0)throw Error('Invalid calibration response');
@@ -708,7 +699,7 @@
   }
 
   // The app is the only controller: 0x47 establishes the initial curve state.
-  // It is tracked across Settings changes and reset for each fresh connection.
+  // Dashboard and DDS reconstruction use the configuration in their own readback data.
   const RECOVERY_NOTE='UART reconstruction from effective 0x22 words, not a direct EEPROM read. '
     +'Valid curves clamp at endpoints; in-range interpolation can differ by one DDS count near rounding boundaries. '+
     'A fresh sensor sample may not match the last DDS rebuild.';
@@ -731,13 +722,13 @@
   }
   function configuredDDSCandidate(values) {
     const words=get(values,0x22),digital=get(values,0x3E),cfg=get(values,0x47);
-    if(!words||words.length!==8||!digital||digital.length!==4||!cfg||cfg.length!==3||runtimeCurveEnabled===null)
+    if(!words||words.length!==8||!digital||digital.length!==4||!cfg||cfg.length!==3)
       return {display:'N/A',note:'Incomplete 0x22 / 0x3E / 0x47 snapshot or unknown curve state. '+RECOVERY_NOTE};
-    const flags=cfg[0];
+    const flags=cfg[0],curveEnabled=Boolean(flags&0x01);
     if(flags&0x0C)return {display:'N/A (analog active)',note:'Optional analog corrections depend on ADC samples from the last DDS rebuild. '+RECOVERY_NOTE};
     const a=uintBE(words,0,4),b=uintBE(words,4,4),digitalSteps=signed32(digital);
     let curveSteps=0;
-    if(runtimeCurveEnabled){
+    if(curveEnabled){
       const countBytes=get(values,0x65),sensorBytes=get(values,0x53);
       const count=countBytes&&countBytes.length===2&&countBytes[0]===0?countBytes[1]:0;
       if(count<1||count>40||!sensorBytes||sensorBytes.length!==2)
@@ -761,31 +752,18 @@
     const baseWords=[(a-total)>>>0,(b-total)>>>0];
     return configuredDDSFromWords(baseWords,
       `Reconstructed NVRAM FREQ0/FREQ1: 0x${hex8(baseWords[0])} / 0x${hex8(baseWords[1])}. `+
-      `Digital ${digitalSteps} + curve ${curveSteps} = ${total} DDS counts; curve state: ${runtimeCurveEnabled?'ON':'OFF'} (tracked from 0x47). `+RECOVERY_NOTE);
+      `Digital ${digitalSteps} + curve ${curveSteps} = ${total} DDS counts; curve state: ${curveEnabled?'ON':'OFF'} (tracked from 0x47). `+RECOVERY_NOTE);
   }
 
-  function analogOffsetSteps(adcPayload,cfg) {
-    const [flags,,clamp]=cfg;
-    if(!(flags&0x0C))return 0;
-    if(!adcPayload)return null;
-    let first,second,firstSteps,secondSteps;
-    if(adcPayload.length===4){
-      first=adcPayload[1];second=adcPayload[2];
-      if(first<clamp)first=128;
-      firstSteps=(first-128)*64;secondSteps=(second-128)*8;
-    }else if(adcPayload.length===8){
-      const channels=[0,2,4,6].map(i=>uintLE(adcPayload,i,2));
-      if(channels.some(n=>n>4095))return null;
-      first=channels[1];second=channels[2];
-      if(first<clamp)first=2048;
-      firstSteps=(first-2048)*8;secondSteps=second-2048;
-    }else return null;
-    return (flags&0x04?firstSteps:0)+(flags&0x08?secondSteps:0);
-  }
+  const CPLD_SELECTOR_BY_BASE=new Map([
+    [0x00,0x00],[0x20,0x01],[0x10,0x02],[0x31,0x04],
+    [0x32,0x08],[0x34,0x10],[0x38,0x20]
+  ]);
   function cpldPortBValue(flags,selector) {
-    const mappings=[[0x01,0x20],[0x02,0x10],[0x04,0x31],[0x08,0x32],[0x10,0x34],[0x20,0x38]];
-    const selected=mappings.find(([bit])=>selector&bit);
-    let portB=selected?selected[1]:0;
+    let portB=0;
+    for(const [base,mask] of CPLD_SELECTOR_BY_BASE){
+      if(selector&mask){portB=base;break;}
+    }
     if(flags&0x02)portB|=0x80;
     if(flags&0x80)portB|=0x40;
     return portB;
@@ -796,7 +774,7 @@
   function buildReport(values){
     const fw=get(values,0xF0),serial=get(values,0x61),meter=get(values,0x67);
     const cfg=get(values,0x47), flags=cfg&&cfg.length===3?cfg[0]:null;
-    const curveEnabled=flags===null?null:runtimeCurveEnabled;
+    const curveEnabled=flags===null?null:Boolean(flags&0x01);
     const tempMode=flags===null?false:Boolean(flags&0x10);
     const analog1=flags===null?false:Boolean(flags&0x04),analog2=flags===null?false:Boolean(flags&0x08);
     const sensorName=flags===null?'Sensor reading':tempMode?'Package temperature':'Heater current';
@@ -807,14 +785,13 @@
     try{if(get(values,0x59))corrections=calibrationWords(get(values,0x59),true);}catch{}
     const reading=get(values,0x53);
     let processed=reading&&reading.length===2?uintLE(reading,0,2):null;
-    if(processed===65535&&!tempMode)processed=null;
+    if(flags===null||(processed===65535&&!tempMode))processed=null;
     let curveSteps=null;
     if(processed!==null&&count!==null&&thresholds&&corrections){
       const nativeThresholds=thresholds.slice(0,count).map(x=>tempMode?signed16(x):x);
       curveSteps=curveCorrectionCandidate(tempMode?signed16(processed):processed,
         nativeThresholds,corrections.slice(0,count));
     }
-    const analogSteps=cfg&&cfg.length===3?analogOffsetSteps(get(values,0x5A),cfg):null;
     const wordsDDS=get(values,0x22),digitalEffective=get(values,0x3E);
     const limits=get(values,0x3B),offsetDivisor=get(values,0x3D);
     const tuneAdj=digitalEffective&&digitalEffective.length===4?signed32(digitalEffective):null;
@@ -822,7 +799,7 @@
     // Current = observed words from 0x22; no synthetic correction is added.
     // Configured = one frozen reconstruction using the tracked curve state
     // initialized from 0x47, captured after a stable 0x22/0x3E/0x53/0x22 snapshot.
-    let configuredCenter=configuredDDSRecovery?.display||'N/A';
+    const configuredCenter=configuredDDSRecovery?.display||'N/A';
     let currentCenter='N/A',span='N/A';
     if(wordsDDS&&wordsDDS.length===8){
       const d0=uintBE(wordsDDS,0,4),d1=uintBE(wordsDDS,4,4);
@@ -843,9 +820,9 @@
     });
     let calibrationPoints=null;
     if(count!==null&&thresholds&&corrections)calibrationPoints=Array.from({length:count},(_,i)=>({
-      point:i+1,rawSensor:thresholds[i],sensorDisplay:sensorValue(thresholds[i],tempMode),
+      point:i+1,sensorDisplay:sensorValue(thresholds[i],tempMode),
       sensorNumeric:tempMode?signed16(thresholds[i])*TEMPERATURE_C_PER_COUNT:thresholds[i]*HEATER_MA_PER_COUNT,
-      correctionSteps:corrections[i],correctionHz:corrections[i]*DDS_LSB_HZ,
+      correctionHz:corrections[i]*DDS_LSB_HZ,
       correctionDisplay:signedHz(corrections[i]*DDS_LSB_HZ)
     }));
     const uptime=meter&&meter.length===3&&meter[0]<40
@@ -858,8 +835,7 @@
           '0.000 Hz':curveSteps===null?'N/A (invalid curve)':
           signedHz(curveSteps*DDS_LSB_HZ),
         analogCalibrationState:flags===null?'N/A':status(analog1||analog2),
-        digitalCalibrationOffset,offsetLimits,
-        analogCalibrationOffset:flags===null?'N/A':(analog1||analog2)?(analogSteps!==null?signedHz(analogSteps*DDS_LSB_HZ):'N/A'):'Not active'},
+        digitalCalibrationOffset,offsetLimits},
       calibration:{calibration:curveEnabled===null?'N/A':status(curveEnabled),
         source:flags===null?'N/A':tempMode?'1-Wire':'ADC',
         averaging:flags===null?'N/A':status(Boolean(flags&0x20)),
@@ -867,7 +843,7 @@
         sensorNumeric:processed!==null?(tempMode?signed16(processed)*TEMPERATURE_C_PER_COUNT:processed*HEATER_MA_PER_COUNT):null,
         sensorUnit:tempMode?'°C':'mA',
         activePoint:(processed!==null&&count!==null&&thresholds&&corrections&&curveSteps!==null)?{sensorNumeric:(tempMode?signed16(processed)*TEMPERATURE_C_PER_COUNT:processed*HEATER_MA_PER_COUNT),sensorDisplay:sensorValue(processed,tempMode),correctionHz:curveSteps*DDS_LSB_HZ,correctionDisplay:signedHz(curveSteps*DDS_LSB_HZ)}:null,
-        activePoints:calibrationPoints===null?null:count,points:calibrationPoints,tempMode},
+        points:calibrationPoints,tempMode},
       misc:{cpldConfiguration:cfg&&cfg.length===3?'0x'+hex2(cpldPortBValue(cfg[0],cfg[1])):'N/A',userText}
     };
   }
@@ -875,14 +851,14 @@
   // One transport/session per connection. Reader tasks, RX buffers and command
   // queues never follow mutable globals onto a replacement serial port (F7).
   let port=null,readError=null,stopRequested=false,scanning=false,scanPromise=null;
+  let pageRevision=0;
   let currentSession=null,cleanupPromise=null,connecting=false;
   let deviceWritesBlocked=false; // Set when a write may have reached a device but recovery is incomplete.
   let results=new Map(),diagnostics=new Map();
   // One configured EEPROM base-word pair per device session. Reconstruct it
   // from a stable snapshot or adopt the exact bytes after a verified 0x21 write.
   let configuredDDSRecovery=null;
-  let runtimeCurveEnabled=null;
-  const COMMAND_HISTORY_LIMIT=100;
+  const COMMAND_HISTORY_LIMIT=1000;
   const SETTER_NAMES=new Map([
     [0x21,'DDS high / low'],[0x2C,'Save output offset'],[0x2E,'Apply output offset'],
     [0x3A,'Frequency offset limit'],[0x3C,'Offset divisor'],
@@ -892,7 +868,7 @@
   ]);
   let commandHistory=[];
   let privateOperationHistory=false;
-  let toastTimer=null,liveTimer=null,liveBusy=false;
+  let toastTimer=null,liveTimer=null,livePollingRevision=0;
   const LIVE_HISTORY_MS=5*60*1000; // Five minutes of active Dashboard time.
   const LIVE_MINUTE_MS=60*1000;
   let liveMinuteMarks=[],nextLiveMinuteMarkMs=null;
@@ -905,7 +881,7 @@
        stopRequested||port!==session.port||!session.port.writable)
       throw Error('Serial session changed or is not ready');
   }
-  function notifyReceiver(session=currentSession){
+  function notifyReceiver(session){
     if(!session)return;
     const wake=session.wake;session.wake=null;if(wake)wake();
   }
@@ -921,7 +897,7 @@
     })();
     return session.closeTask;
   }
-  // Count consecutive failed UART commands per connection. Normal version
+  // Count consecutive failed UART commands per connection.
   // Connection-readiness timeouts are excluded from normal failure tracking.
   function noteCommandSuccess(session){
     if(session===currentSession&&!session.closing)
@@ -946,8 +922,8 @@
       stopLivePolling();
       notifyReceiver(session);
       currentSession=null;port=null;
-      setStatus('error','Serial connection lost',reason);
-      updateControls();updateAdjustControls();
+      setStatus('Serial connection lost',reason);
+      refreshConnectionControls();updateAdjustControls();
     }
     const task=closeSerialSession(session);
     const tracked=Promise.resolve(task).finally(()=>{
@@ -959,8 +935,9 @@
   async function readPump(session){
     let fault=null;
     try{
-      while(!session.closing && session.port.readable){
-        const reader=session.port.readable.getReader();session.reader=reader;
+      const reader=session.port.readable?.getReader();
+      if(reader){
+        session.reader=reader;
         try{
           while(!session.closing){
             const {value,done}=await reader.read();
@@ -971,10 +948,9 @@
             }
           }
         }finally{
-          if(session.reader===reader)session.reader=null;
+          session.reader=null;
           try{reader.releaseLock();}catch{}
         }
-        if(!session.port.readable||session.closing)break;
       }
       if(!session.closing)fault=Error('Serial device disconnected');
     }catch(error){if(!session.closing)fault=error;}
@@ -1022,10 +998,10 @@
     entry.result=result;entry.response=response?Uint8Array.from(response):null;entry.error=error;
     if(activePage==='log')renderCommandHistory();
   }
-  function beginPrivateOperationHistory(name,kind='NVRAM'){
+  function beginPrivateOperationHistory(name){
     privateOperationHistory=true;
     commandHistory.push({time:new Date().toLocaleTimeString('en-GB',{hour12:false}),
-      command:'—',kind,label:name,result:'Invoked',request:null,response:null,error:''});
+      command:'—',kind:'NVRAM',label:name,result:'Invoked',request:null,response:null,error:''});
     if(commandHistory.length>COMMAND_HISTORY_LIMIT)commandHistory.shift();
     if(activePage==='log')renderCommandHistory();
   }
@@ -1083,7 +1059,7 @@
       const response=Uint8Array.from(received);
       updateCommandHistory(entry,'OK',response);
       if(!quiet)noteCommandSuccess(session);
-      return {payload,response};
+      return {payload};
     }catch(error){
       updateCommandHistory(entry,'Error',received.length?Uint8Array.from(received):null,
         error.message||String(error));
@@ -1118,7 +1094,8 @@
           return readFieldRaw(0x2D,session,{quiet:true,deadline:attemptDeadline});
         });
         assertSession(session);
-        return reply;
+        if(performance.now()<deadline)return reply;
+        break;
       }catch(error){
         assertSession(session);
         lastError=error;
@@ -1131,13 +1108,14 @@
   }
   // Track each getter for Dashboard data and scan-completion checks.
   function recordOk(command,{payload}){
+    const previous=get(results,command);
+    if(command===0x47&&previous&&((previous[0]^payload[0])&0x10))
+      results.delete(0x53); // A sample from the previous sensor mode has different units.
     results.set(command,payload);
     diagnostics.set(command,{ok:true});
-    if(command===0x47 && payload.length===3)runtimeCurveEnabled=Boolean(payload[0]&0x01);
   }
   function recordFail(command,keepValue=false){
     if(!keepValue)results.set(command,null);
-    if(command===0x47&&!keepValue)runtimeCurveEnabled=null;
     diagnostics.set(command,{ok:false});
   }
   // Setter attempts are logged as a single command, not separate TX/RX rows.
@@ -1167,7 +1145,7 @@
     if(command!==0x2C && command!==0x2E)throw Error('Unsupported adjustment command');
     return encodeFrame(command,rawOffsetPayload(raw));
   }
-  async function writeOffsetRaw(command,raw,session=currentSession){
+  async function writeOffsetRaw(command,raw,session){
     assertSession(session);
     const entry=await transmit(session,command,offsetCommandFrame(command,raw));
     // A command reply is not required by the offset handoff. Wait briefly to
@@ -1191,19 +1169,18 @@
     session.queue.length=0;
   }
 
-  function setStatus(mode,title,detail){
-    const button=$('connectBtn');
-    button.title=detail?`${title} — ${detail}`:title;
+  function setStatus(title,detail){
+    $('connectBtn').title=detail?`${title} — ${detail}`:title;
   }
-  function updateControls(){
+  function refreshConnectionControls(){
     const supported=('serial' in navigator)&&window.isSecureContext;
     const button=$('connectBtn');
     const connected=Boolean(port)&&!readError&&Boolean(currentSession?.ready);
-    button.textContent=connected?'Connected':connecting?'Connecting…':'Connect';
+    button.textContent=!supported?'No Web Serial API':connected?'Connected':connecting?'Connecting…':'Connect';
     button.classList.toggle('connected',connected);
-    button.disabled=!supported||Boolean(port)||scanning||connecting||(typeof Settings!=='undefined'&&Settings.isBusy());
-    button.setAttribute('aria-label',connected?'Connected to DDS60':'Connect to DDS60');
-    if(typeof Settings!=='undefined')Settings.updateControls();
+    button.disabled=!supported||Boolean(port)||scanning||connecting||adjustBusy||Settings.isBusy();
+    button.setAttribute('aria-label',!supported?'No Web Serial API':connected?'Connected to DDS60':'Connect to DDS60');
+    Settings.updateControls();
   }
   function toast(message){
     const box=$('toast');box.textContent=message;box.classList.add('visible');
@@ -1287,10 +1264,10 @@
       return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#253951" stroke-width="1" stroke-dasharray="3 6"/><text x="${L-8}" y="${y+4}" fill="#8da3bb" text-anchor="end" font-size="10">${escapeHtml(Math.max(0,val).toFixed(1))}</text>`;
     }).join('');
     const minuteLines=liveMinuteMarks.filter(t=>t>horizon-LIVE_HISTORY_MS&&t<=horizon)
-      .map(t=>`<line class="minute-marker" x1="${timeToX(t).toFixed(2)}" y1="${T}" x2="${timeToX(t).toFixed(2)}" y2="${H-B}" stroke="#253951" stroke-width="1" stroke-dasharray="3 6"/>`).join('');
+      .map(t=>`<line x1="${timeToX(t).toFixed(2)}" y1="${T}" x2="${timeToX(t).toFixed(2)}" y2="${H-B}" stroke="#253951" stroke-width="1" stroke-dasharray="3 6"/>`).join('');
     const coords=points.map(p=>`${toX(p).toFixed(2)},${toY(p.value).toFixed(2)}`).join(' ');
-    const fill=points.length>1?`<polygon class="heater-fill" points="${toX(points[0]).toFixed(2)},${H-B} ${coords} ${toX(points[points.length-1]).toFixed(2)},${H-B}" fill="url(#heaterFill)"/>`:'';
-    const trace=points.length>1?`<polyline class="heater-trace" points="${coords}" fill="none" stroke="#88acff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+    const fill=points.length>1?`<polygon points="${toX(points[0]).toFixed(2)},${H-B} ${coords} ${toX(points[points.length-1]).toFixed(2)},${H-B}" fill="url(#heaterFill)"/>`:'';
+    const trace=points.length>1?`<polyline points="${coords}" fill="none" stroke="#88acff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>`:'';
     const dots=points.map(p=>`<circle cx="${toX(p).toFixed(2)}" cy="${toY(p.value).toFixed(2)}" r="1.7" fill="#88acff" stroke="#122338" stroke-width="0.7"><title>${escapeHtml(p.display)}</title></circle>`).join('');
     box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(liveLabel)} history"><defs><linearGradient id="heaterFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#88acff" stop-opacity=".23"/><stop offset="100%" stop-color="#88acff" stop-opacity="0"/></linearGradient></defs>${fill}${yGrid}${minuteLines}<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#425675"/><text x="${L}" y="${H-11}" fill="#8da3bb" font-size="10">-5 min</text><text x="${W-R}" y="${H-11}" fill="#8da3bb" text-anchor="end" font-size="10">now</text>${trace}${dots}</svg>`;
   }
@@ -1303,11 +1280,13 @@
   function updateLivePanel(report){
     // Never redraw the chart or seed it from a scan completed on another page.
     if(!report||activePage!=='dashboard')return;
-    set('liveTitle',report.calibration.sensorName);
-    set('liveUnit',report.calibration.sensorUnit||'');
-    const currentDisplay=report.calibration.sensorReading||'N/A';
-    if(!liveSamples.length && report.calibration.sensorNumeric!==null){
-      appendLiveSample(report.calibration.sensorNumeric, report.calibration.sensorName, report.calibration.sensorUnit, currentDisplay);
+    const {sensorName,sensorUnit,sensorNumeric,sensorReading}=report.calibration;
+    if(!get(results,0x47)){renderLiveChart();return;}
+    if(sensorUnit!==liveUnit)resetLiveSamples();
+    liveLabel=sensorName;liveUnit=sensorUnit;
+    const currentDisplay=sensorReading||'N/A';
+    if(!liveSamples.length&&sensorNumeric!==null){
+      appendLiveSample(sensorNumeric,sensorName,sensorUnit,currentDisplay);
     }else renderLiveChart();
   }
   function startLivePolling(){
@@ -1317,37 +1296,39 @@
   }
   function stopLivePolling(){
     if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+    livePollingRevision++;
     pauseLiveClock();
   }
   async function pollLiveSensor(){
-    if(!currentSession?.ready||!port||scanning||stopRequested||readError||liveBusy||adjustBusy||activePage!=='dashboard')return;
-    const session=currentSession;
-    liveBusy=true;
+    const session=currentSession,revision=livePollingRevision;
+    const active=()=>session===currentSession&&revision===livePollingRevision&&
+      activePage==='dashboard'&&!Settings.isBusy()&&!scanning&&!adjustBusy;
+    if(!session?.ready||session.liveBusy||!active())return;
+    session.liveBusy=true;
     try{
       // Actual working DDS words can change independently of the fresh sensor
       // reading, so poll 0x22 rather than extrapolating last-used corrections.
       for(const command of [0x53,0x22,0x67]){
-        if(session!==currentSession||!port||stopRequested||readError||activePage!=='dashboard'||Settings.isBusy())break;
+        if(!active())break;
         try{
-          const reply=await readField(command);
-          // A read already in flight can finish after leaving Dashboard.
-          // Do not update cached values or chart samples once the page changed.
-          if(session!==currentSession||activePage!=='dashboard')break;
+          const reply=await withSerialLock(lockedSession=>active()?readFieldRaw(command,lockedSession):null);
+          if(!reply||!active())break;
           recordOk(command,reply);
           const report=buildReport(results);
+          const chartHadSamples=liveSamples.length>0;
           renderReport(report);
-          if(command===0x53 && report.calibration.sensorNumeric!==null){
+          if(command===0x53&&chartHadSamples&&report.calibration.sensorNumeric!==null){
             appendLiveSample(report.calibration.sensorNumeric,report.calibration.sensorName,
               report.calibration.sensorUnit,report.calibration.sensorReading);
           }
         }catch(error){
           // Keep last valid values; command history records read failures.
-          if(session!==currentSession)break;
+          if(!active())break;
           recordFail(command,true);
         }
       }
     }finally{
-      liveBusy=false;
+      session.liveBusy=false;
     }
   }
   function renderReport(report){
@@ -1379,7 +1360,6 @@
     set('thresholdHeader',cal.sensorName);
     const tbody=$('calibrationTable');
     if(points===null){tbody.innerHTML='<tr class="empty-row"><td colspan="3">Calibration data unavailable</td></tr>';}
-    else if(!points.length){tbody.innerHTML='<tr class="empty-row"><td colspan="3">No active calibration points</td></tr>';}
     else{tbody.innerHTML=points.map(p=>`<tr><td>${p.point}</td><td>${escapeHtml(p.sensorDisplay)}</td><td>${escapeHtml(p.correctionDisplay)}</td></tr>`).join('');}
     renderChart(points,cal.tempMode,cal.activePoint);
   }
@@ -1387,7 +1367,7 @@
   function renderChart(points,tempMode,activePoint){
     chartArgs=[points,tempMode,activePoint];
     const box=$('calibrationChart');
-    if(!points||points.length===0){box.innerHTML=`<div class="chart-empty">${points?'No active correction points':'Calibration data unavailable'}</div>`; return;}
+    if(!points){box.innerHTML='<div class="chart-empty">Calibration data unavailable</div>';return;}
     // Plot in mHz. Symmetric zero-centred bounds keep the zero reference visible
     // regardless of whether all corrections are positive or all are negative.
     const size=box.getBoundingClientRect();
@@ -1441,10 +1421,11 @@
   if(typeof ResizeObserver==='function'){
     new ResizeObserver(()=>{
       const r=$('calibrationChart').getBoundingClientRect();
-      if(chartArgs&&chartArgs[0]&&chartArgs[0].length&&`${Math.round(r.width)}x${Math.round(r.height)}`!==chartSize)renderChart(...chartArgs);
+      if(chartArgs?.[0]&&`${Math.round(r.width)}x${Math.round(r.height)}`!==chartSize)renderChart(...chartArgs);
     }).observe($('calibrationChart'));
   }
   async function captureConfiguredDDSSnapshot(session,settingsInputs=null){
+    if(!session||session!==currentSession||session.ddsWriteUnverified)return;
     configuredDDSRecovery=null;
     try{
       assertSession(session);
@@ -1457,8 +1438,6 @@
           const payload=settingsInputs.get(command);
           if(payload instanceof Uint8Array)snapshot.set(command,payload);
         }
-        const cfg=snapshot.get(0x47);
-        if(cfg?.length===3)runtimeCurveEnabled=Boolean(cfg[0]&0x01);
       }
       const first=(await readField(0x22)).payload;
       assertSession(session);
@@ -1480,6 +1459,7 @@
         configuredDDSRecovery=configuredDDSCandidate(snapshot);
       }
     }catch(error){
+      if(session!==currentSession)return;
       configuredDDSRecovery={display:'N/A (snapshot failed)',
         note:'Reconstruction read failed: '+(error.message||String(error))+'. '+RECOVERY_NOTE};
     }
@@ -1492,20 +1472,20 @@
     scanning=true;stopRequested=false;results=new Map();diagnostics=new Map();
     // A scan requested on first Dashboard visit after connecting in Settings
     // must not discard the configured EEPROM words captured on that page.
-    if(!configuredDDSRecovery?.words)configuredDDSRecovery=null;
-    runtimeCurveEnabled=null;
+    if(!session.ddsWriteUnverified&&!configuredDDSRecovery?.words)configuredDDSRecovery=null;
     resetLiveSamples();
-    setStatus('reading','Reading device','Querying the approved read-only application commands.');
-    renderReport(buildReport(results));updateControls();
+    setStatus('Reading device','Querying the approved read-only application commands.');
+    renderReport(buildReport(results));refreshConnectionControls();
     let completed=0;
     for(const [command] of GETTERS){
       if(session!==currentSession||stopRequested||!port||readError||activePage==='settings')break;
       try{
         const reply=await readField(command);
         if(session!==currentSession)break;
+        if(activePage==='settings')break;
         recordOk(command,reply);
       }catch(error){
-        if(session!==currentSession||stopRequested||!port)break;
+        if(session!==currentSession||stopRequested||!port||activePage==='settings')break;
         recordFail(command);
       }
       completed++;
@@ -1514,35 +1494,36 @@
       
       if(completed<GETTERS.length&&!stopRequested)await delay(BETWEEN_COMMANDS_MS);
     }
-    if(session!==currentSession){scanning=false;updateControls();return;}
+    if(session!==currentSession){scanning=false;refreshConnectionControls();return;}
     // Capture only if this session has no configured baseline yet. Polling,
     // navigation and new readbacks must not replace cached EEPROM words.
     if(!stopRequested&&activePage!=='settings'&&!configuredDDSRecovery?.words&&
        [0x22,0x3E,0x47].every(command=>get(results,command)!==null))
       await captureConfiguredDDSSnapshot(session);
-    if(session!==currentSession){scanning=false;updateControls();return;}
+    if(session!==currentSession){scanning=false;refreshConnectionControls();return;}
     scanning=false;
     const good=Array.from(diagnostics.values()).filter(d=>d.ok).length;
     if(port&&!readError&&!stopRequested){
-      setStatus('connected',good?'Device connected':'Connected · no valid responses',
+      setStatus(good?'Device connected':'Connected · no valid responses',
         `${good} of ${GETTERS.length} fields read successfully${good<GETTERS.length?'. Unavailable fields show N/A.':'.'}`);
       if(good===0)toast('No valid responses. Check power, cabling, and the selected serial port.');
-    }else if(port&&!readError){setStatus('connected','Reading stopped','The available results are retained.');}
-    updateControls();renderAdjust();
+    }else if(port&&!readError){setStatus('Reading stopped','The available results are retained.');}
+    refreshConnectionControls();renderAdjust();
     // A one-off scan may have started on Adjust; resume dashboard polling if
     // the user navigated back while that scan was still in flight.
     if(activePage==='dashboard'&&port&&!readError&&!stopRequested)startLivePolling();
   }
   async function connect(){
-    if(!('serial' in navigator)||!window.isSecureContext){toast('Web Serial requires a supported Chromium browser and a secure context.');return;}
-    if(port||connecting||Settings.isBusy())return;
-    connecting=true;updateControls();
+    if(!('serial' in navigator)||!window.isSecureContext)return;
+    if(port||connecting||adjustBusy||Settings.isBusy())return;
+    connecting=true;refreshConnectionControls();
     let chosen=null,opened=false,session=null;
     try{
       // Do not admit a new session until the previous reader has been cancelled,
       // its task has exited, and the previous port has been closed (F7).
       if(cleanupPromise)await cleanupPromise;
       if(scanPromise)await scanPromise.catch(()=>{});
+      scanPromise=null;
       chosen=await navigator.serial.requestPort();
       await chosen.open({baudRate:BAUD,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
       opened=true;
@@ -1550,19 +1531,22 @@
       catch(signalError){throw Error('Could not clear DTR/RTS: '+signalError.message);}
       session={port:chosen,queue:[],wake:null,ready:false,
         closing:false,error:null,reader:null,readerTask:null,closeTask:null,
-        consecutiveCommandFailures:0,
+        consecutiveCommandFailures:0,liveBusy:false,ddsWriteUnverified:false,
         serialTail:Promise.resolve()};
       currentSession=session;port=chosen;readError=null;stopRequested=false;
-      deviceWritesBlocked=false;runtimeCurveEnabled=null;configuredDDSRecovery=null;
-      setStatus('reading','Waiting for device','Polling 0x2D for a valid reply (20-second limit).');
-      session.readerTask=readPump(session);updateControls();
+      deviceWritesBlocked=false;configuredDDSRecovery=null;
+      results=new Map();diagnostics=new Map();
+      adjustRaw=0n;adjustDirty=false;adjustNegativeZero=false;
+      resetLiveSamples();renderReport(buildReport(results));renderAdjust();
+      setStatus('Waiting for device','Polling 0x2D for a valid reply (20-second limit).');
+      session.readerTask=readPump(session);refreshConnectionControls();
       const readyReply=await waitForDeviceReady(session);
       assertSession(session);
       // The valid 0x2D value can already be used by the report. Subsequent
       // Dashboard/Settings scans still perform their normal full readbacks.
       recordOk(0x2D,readyReply);
-      session.ready=true;updateControls();
-      setStatus('connected','Device connected','0x2D responded. Reading device information.');
+      session.ready=true;refreshConnectionControls();
+      setStatus('Device connected','0x2D responded. Reading device information.');
       if(activePage==='settings')await Settings.load();
       else{scanPromise=scan();await scanPromise;}
       if(currentSession===session&&!readError){
@@ -1573,9 +1557,9 @@
     }catch(error){
       if(error.name!=='NotFoundError')toast('Connection failed: '+(error.message||String(error)));
       if(session&&currentSession===session)await retireSession(session,error.message||String(error));
-      else if(chosen&&opened){try{await chosen.close();}catch{}}
-      if(!port)setStatus('idle','Not connected','Select a serial port and try again.');
-    }finally{connecting=false;updateControls();}
+      else if(!session&&chosen&&opened){try{await chosen.close();}catch{}}
+      if(!port)setStatus('Not connected','Select a serial port and try again.');
+    }finally{connecting=false;refreshConnectionControls();}
   }
   // Adjust page: direct UI works in integer DDS counts, encoded as raw signed
   // int32 offsets on the UART. 0x3B/0x3D provide the actual device parameters.
@@ -1608,13 +1592,13 @@
     const q=clipBig(counts,-p.maxCounts,p.maxCounts);
     if(!q)return 0n;
     const minMagnitude=(absBig(q)*p.divisor-ADJ_BIAS+ADJ_MULTIPLIER-1n)/ADJ_MULTIPLIER;
-    return (q<0n?-1n:1n)*clipBig(minMagnitude,0n,p.limit);
+    return (q<0n?-1n:1n)*clipBig(minMagnitude,1n,p.limit);
   }
   function countsToNano(counts){return divideRounded(counts*ADJ_MCLK*ADJ_NANO*adjustPreviewMultiplier,ADJ_DENOM);}
   function adjustmentParts(nhz){
     const digits=absBig(nhz).toString().padStart(12,'0');
-    return {digits,grouped:`${digits.slice(0,3)} . ${digits.slice(3,6)} ${digits.slice(6,9)} ${digits.slice(9,12)}`,
-      negative:nhz<0n};
+    const groups=[digits.slice(0,-9),digits.slice(-9,-6),digits.slice(-6,-3),digits.slice(-3)];
+    return {groups,negative:nhz<0n};
   }
   function preciseStep(){
     const n=divideRounded(ADJ_MCLK*1000000000000n*adjustPreviewMultiplier,ADJ_DENOM);
@@ -1623,7 +1607,8 @@
   function fmtBig(n){return n.toLocaleString('en-US');}
   function signedRawHex(n){return '0x'+BigInt.asUintN(32,n).toString(16).toUpperCase().padStart(8,'0');}
   function updateAdjustControls(){
-    const ready=Boolean(port&&!readError&&!scanning&&!adjustBusy&&!deviceWritesBlocked&&adjustParams());
+    const ready=Boolean(currentSession?.ready&&!readError&&!scanning&&!adjustBusy&&
+      !Settings.isBusy()&&!deviceWritesBlocked&&adjustParams());
     $('applyBtn').disabled=!ready;
     $('saveBtn').disabled=!ready;
   }
@@ -1632,7 +1617,9 @@
     const cfg=p||ADJ_FALLBACK;
     const count=rawToCounts(adjustRaw,cfg);
     const parts=adjustmentParts(countsToNano(count));
-    adjustGroups.forEach((el,i)=>el.textContent=parts.digits.slice(i*3,i*3+3));
+    adjustGroups.forEach((el,i)=>el.textContent=parts.groups[i]);
+    const hzDigits=parts.groups[0].length;
+    adjustGroups[0].style.flexGrow=hzDigits>3?String(hzDigits/3):'';
     const negative=parts.negative || (count===0n&&adjustNegativeZero);
     $('signButton').textContent=negative?'−':'+';
     $('signButton').setAttribute('aria-label',negative?'Sign: negative':'Sign: positive');
@@ -1672,20 +1659,6 @@
       raw===canonical
       ?`${count<0n?'−':''}⌈(${fmtBig(absBig(count))} × ${fmtBig(cfg.divisor)} − 5) ÷ 10⌉ = ${raw<0n?'−':''}${fmtBig(absBig(raw))} → ${signedRawHex(raw)}`
       :`⌊(10 × ${fmtBig(absBig(raw))} + 5) ÷ ${fmtBig(cfg.divisor)}⌋ = ${fmtBig(absBig(count))} DDS counts; raw ${raw<0n?'−':''}${fmtBig(absBig(raw))} → ${signedRawHex(raw)}`;
-    const currentRaw=get(results,0x2D);
-    const equivalence=(currentRaw&&p)?(()=>{
-      const currentCounts=rawToCounts(BigInt(signed32(currentRaw)),p);
-      const ddsNanos=divideRounded(currentCounts*ADJ_MCLK*ADJ_NANO,ADJ_DENOM);
-      const outputNanos=countsToNano(currentCounts);
-      const formatSignedNano=n=>{
-        const parts=adjustmentParts(n);
-        return (parts.negative?'−':'+')+parts.grouped+' Hz';
-      };
-      return `Current offset: ${formatSignedNano(ddsNanos)} at DDS × ${adjustPreviewMultiplier} (provisional) = ${formatSignedNano(outputNanos)} at selected output. `;
-    })():'';
-    $('detailNote').textContent=p?
-      `${equivalence}Firmware: ΔW = sign(raw) × ⌊(10 × |clamp(raw)| + 5) ÷ ${fmtBig(p.divisor)}⌋. Limit: ±${fmtBig(p.limit)} raw units. External output multiplier is provisional.`:
-      'Connect and read divisor (0x3D) and limit (0x3B) to enable Apply and Save. External output multiplier is provisional.';
     updateAdjustControls();
   }
   function stepAdjustGroup(index,direction){
@@ -1694,8 +1667,14 @@
     const step=absBig(countsToNano(1n));
     const delta=groupNano<step?1n:clipBig(divideRounded(groupNano*ADJ_DENOM,
       ADJ_MCLK*ADJ_NANO*adjustPreviewMultiplier),1n,p.maxCounts);
-    const newCounts=clipBig(rawToCounts(adjustRaw,p)+BigInt(direction)*delta,-p.maxCounts,p.maxCounts);
-    adjustRaw=countsToRaw(newCounts,p);adjustNegativeZero=false;adjustDirty=true;
+    const currentCounts=rawToCounts(adjustRaw,p);
+    const stepDirection=BigInt(direction);
+    const newCounts=clipBig(currentCounts+stepDirection*delta,-p.maxCounts,p.maxCounts);
+    let targetRaw=countsToRaw(newCounts,p);
+    // With a small divisor, several adjacent counts can map to one raw value.
+    if(newCounts!==currentCounts&&rawToCounts(targetRaw,p)===currentCounts)
+      targetRaw=clipBig(adjustRaw+stepDirection,-p.limit,p.limit);
+    adjustRaw=targetRaw;adjustNegativeZero=false;adjustDirty=true;
     renderAdjust();
     const el=adjustGroups[index];el.classList.add('wheeling');
     clearTimeout(el.wheelHighlightTimer);el.wheelHighlightTimer=setTimeout(()=>el.classList.remove('wheeling'),180);
@@ -1716,11 +1695,15 @@
   }
   async function refreshAdjustReadback(){
     if(!port||readError||scanning||Settings.isBusy()||activePage==='settings')return;
+    const session=currentSession,revision=pageRevision;
     try{
-      recordOk(0x2D,await readField(0x2D));
+      const reply=await readField(0x2D);
+      if(session!==currentSession||revision!==pageRevision)return;
+      recordOk(0x2D,reply);
       syncAdjustmentFromDevice();
       renderReport(buildReport(results));renderAdjust();
     }catch(error){
+      if(session!==currentSession||revision!==pageRevision)return;
       recordFail(0x2D);
       renderReport(buildReport(results));renderAdjust();
       toast('Current offset read failed: '+(error.message||String(error)));
@@ -1729,24 +1712,30 @@
 
   // A Settings write can change essentially every Dashboard and Adjust value.
   // Explicit refresh while Settings is busy; live polling remains stopped.
-  async function refreshOtherPagesAfterSettingsSave(){
+  async function refreshOtherPagesAfterSettingsSave(session){
     // Refresh effective DDS and configuration getters, but NEVER replace a
     // known EEPROM baseline with effective 0x22 words. The EEPROM pair only
     // changes on a verified 0x21 write or a new device session.
     const failures=[];
     for(const [command] of GETTERS){
-      try{recordOk(command,await readField(command));}
-      catch(error){
+      try{
+        assertSession(session);
+        const reply=await readField(command);
+        assertSession(session);
+        recordOk(command,reply);
+      }catch(error){
+        assertSession(session);
         recordFail(command);
-        failures.push('0x'+hex2(command));
+        failures.push(command);
       }
       if(command!==GETTERS[GETTERS.length-1][0])await delay(BETWEEN_COMMANDS_MS);
     }
     // Only attempt UART reconstruction when no trusted configured words
     // exist (e.g. after reconnect or a failed initial snapshot).
-    if(!configuredDDSRecovery?.words&&currentSession&&
+    if(!configuredDDSRecovery?.words&&
        [0x22,0x3E,0x47].every(command=>get(results,command)!==null))
-      await captureConfiguredDDSSnapshot(currentSession);
+      await captureConfiguredDDSSnapshot(session);
+    assertSession(session);
     adjustDirty=false;adjustNegativeZero=false;
     syncAdjustmentFromDevice();
     renderReport(buildReport(results));renderAdjust();
@@ -1757,13 +1746,18 @@
   // scan on first visit if any getter is missing, then run `after` on that page.
   function whenDashboardDataReady(page,after){
     if(GETTERS.some(([command])=>!diagnostics.has(command))){
+      const session=currentSession,revision=pageRevision;
       scanPromise=scan();
-      void scanPromise.then(()=>{if(activePage===page&&port&&!readError)after();});
+      void scanPromise.then(()=>{
+        if(currentSession===session&&pageRevision===revision&&activePage===page&&!readError)after();
+      });
     }else after();
   }
   function selectPage(page){
     if(!Object.hasOwn(PAGE_IDS,page))return;
     if(Settings.isBusy()&&page!==activePage){toast('Settings operation in progress. Finish before changing screens.');return;}
+    if(page==='settings'&&adjustBusy){toast('Wait for the adjustment readback before opening Settings.');return;}
+    if(page!==activePage)pageRevision++;
     if(page==='about'&&activePage!=='about')aboutReturnPage=activePage;
     activePage=page;
     // While About is open the screen it was opened from stays visible, blurred and inert behind it.
@@ -1801,7 +1795,8 @@
     if(command!==0x2C&&command!==0x2E)return;
     const p=adjustParams();
     if(deviceWritesBlocked){toast('Device state uncertain after a failed write; reconnect before adjusting.');return;}
-    if(!currentSession?.ready||!port||readError||scanning||adjustBusy||!p){toast('Connect and read device settings before adjusting.');return;}
+    if(!currentSession?.ready||!port||readError||scanning||adjustBusy||Settings.isBusy()||!p){toast('Connect and read device settings before adjusting.');return;}
+    const session=currentSession;
     const raw=clipBig(adjustRaw,-p.limit,p.limit);
     adjustBusy=true;stopLivePolling();updateAdjustControls();
     const issues=[];
@@ -1813,8 +1808,12 @@
         await writeOffsetRaw(command,raw,session);written=true;
         await delay(100);
         for(const getter of [0x2D,0x22,0x3E]){
-          try{recordOk(getter,await readFieldRaw(getter,session));}
-          catch(error){
+          try{
+            const reply=await readFieldRaw(getter,session);
+            assertSession(session);
+            recordOk(getter,reply);
+          }catch(error){
+            assertSession(session);
             recordFail(getter);
             issues.push(`0x${hex2(getter)}: ${error.message||String(error)}`);
           }
@@ -1828,22 +1827,21 @@
       });
     }catch(error){issues.push(error.message||String(error));}
     finally{
-      syncAdjustmentFromDevice();
-      renderReport(buildReport(results));renderAdjust();
-      adjustBusy=false;updateAdjustControls();
+      if(session===currentSession){
+        if(attemptedWrite&&(!verified||issues.length)){
+          // A readback failure cannot undo an already-transmitted command.
+          deviceWritesBlocked=true;
+          for(const getter of [0x2D,0x22,0x3E])recordFail(getter);
+        }
+        syncAdjustmentFromDevice();
+        renderReport(buildReport(results));renderAdjust();
+      }
+      adjustBusy=false;refreshConnectionControls();updateAdjustControls();
       if(activePage==='dashboard'&&port&&!readError)startLivePolling();
-    }
-    if(attemptedWrite&&(!verified||issues.length)){
-      // A readback failure does not undo an already-transmitted volatile or
-      // persistent offset command. Refuse another write until reconnect.
-      deviceWritesBlocked=true;
-      for(const getter of [0x2D,0x22,0x3E])recordFail(getter);
-      renderReport(buildReport(results));renderAdjust();
-      Settings.updateControls();
     }
     if(!verified || issues.length){
       const caution=attemptedWrite?' Reconnect before another write.':'';
-      if(written)toast('Command sent; '+(issues.join(' · ')||'readback unavailable')+'. Persistence not verified.'+caution);
+      if(written)toast('Command sent; '+(issues.join(' · ')||'readback unavailable')+'. Readback incomplete.'+caution);
       else toast('Command failed: '+issues.join(' · ')+'.'+caution);
     }
   }
@@ -1856,7 +1854,7 @@
     const SETTINGS_READ_COMMANDS=[0x22,0x3D,0x47,0x65,0x57,0x59,
       0x2B,0x63,0x7A,0x7C,0x7E,0x61];
     
-    // Ordered 1 KiB logical NVRAM records, matching the reference Python script.
+    // Ordered 1 KiB logical NVRAM records for the current application format.
     const NVRAM_FIELDS=[
       {id:'dds_config',label:'DDS configuration',address:0x2000,length:8,read:0x22,write:0x21,kind:'bytes'},
       {id:'frequency_table',label:'Frequency correction table',address:0x200A,length:80,read:0x59,write:0x58,kind:'s16le'},
@@ -1885,15 +1883,20 @@
 
     const hexN=(value,digits)=>'0x'+Number(value).toString(16).toUpperCase().padStart(digits,'0');
     const HEX32=/^(?:0x)?([0-9a-f]{1,8})$/i,HEX16=/^(?:0x)?([0-9a-f]{1,4})$/i;
-    let settingsResults=new Map(), failed=new Map(), busy=false, loadPromise=null;
-    let settingsWriteAttempts=0,unverifiedDdsWrite=false;
+    let settingsResults=new Map(), failed=new Set(), busy=false, loadPromise=null;
+    let settingsWriteAttempts=0;
     const bytesLE16=words=>Uint8Array.from(words.flatMap(word=>[word&255,(word>>>8)&255]));
     const sameBytes=(a,b)=>a.length===b.length&&a.every((byte,i)=>byte===b[i]);
     function updateControls(){
       const connected=Boolean(currentSession?.ready)&&Boolean(port)&&!readError&&!stopRequested;
-      $('saveNvramBtn').disabled=!connected||busy;
+      $('saveNvramBtn').disabled=!connected||busy||deviceWritesBlocked;
       $('restoreNvramBtn').disabled=!connected||busy||deviceWritesBlocked;
       document.querySelectorAll('#settingsPage [data-validate]').forEach(b=>b.disabled=!connected||busy||deviceWritesBlocked);
+    }
+    function finishOperation(){
+      busy=false;
+      refreshConnectionControls();
+      updateAdjustControls();
     }
     // Settings reads use the shared transport; NVRAM work is excluded from command history.
     // NVRAM records are read independently of editor form fields; the DDS
@@ -1911,9 +1914,15 @@
         throw Error('Invalid setter payload for 0x'+hex2(command));
       return encodeFrame(command,payload);
     }
-    async function writeFieldRaw(command,payload,session=currentSession){
+    async function writeFieldRaw(command,payload,session){
       assertSession(session);
-      const entry=await transmit(session,command,writeCommandFrame(command,payload));
+      const packet=writeCommandFrame(command,payload);
+      if(command===0x21){
+        session.ddsWriteUnverified=true;
+        configuredDDSRecovery={display:'N/A (unverified DDS write)',
+          note:'The configured DDS pair is unavailable until the 0x21 write is verified or the device reconnects.'};
+      }
+      const entry=await transmit(session,command,packet);
       try{
         const header=await readExact(4,220,session),n=header[1]+(header[2]<<8);
         if(header[0]!==command||header[3]!==xorBytes(header.slice(0,3))||n<4||n>256||n===5)
@@ -1935,51 +1944,60 @@
       const observed=await withSerialLock(async session=>{
         // Mark potential delivery BEFORE writer.write(), not after its return.
         settingsWriteAttempts++;
-        if(command===0x21)unverifiedDdsWrite=true;
         await writeFieldRaw(command,payload,session);
         return (await readFieldRaw(getter,session)).payload;
       });
       if(!expected(observed))throw Error(description+': device readback did not match');
-      if(command===0x21)unverifiedDdsWrite=false;
       settingsResults.set(getter,observed);
-      if(getter===0x47)runtimeCurveEnabled=Boolean(observed[0]&0x01);
+      if(getter===0x47)recordOk(getter,{payload:observed});
     }
-    async function refreshDashboardOnSave(){
-      const failures=await refreshOtherPagesAfterSettingsSave();
-      if(failures.length)toast('Settings saved, but dashboard refresh missed '+failures.join(', '));
-      return failures;
+    const RECOVERY_GETTERS=[0x22,0x2D,0x3B,0x3D,0x3E,0x47,0x53,0x65,0x57,0x59];
+    async function reloadAfterWrite(session){
+      await loadSettingsFields(session);
+      const failures=await refreshOtherPagesAfterSettingsSave(session);
+      if(failed.size||RECOVERY_GETTERS.some(command=>failures.includes(command)))
+        throw Error('Essential device readbacks are unavailable');
+      if(session.ddsWriteUnverified)
+        throw Error('Configured DDS write could not be verified');
     }
-    function resetSettingsCache(){settingsResults=new Map();failed=new Map();clearAllFields();}
-    async function loadFieldsAfterRestore(){
+    function resetSettingsCache(){settingsResults=new Map();failed=new Set();clearAllFields();}
+    async function loadSettingsFields(session){
+      assertSession(session);
       resetSettingsCache();
       for(const command of SETTINGS_READ_COMMANDS){
-        if(!port||readError)throw Error('Connection lost');
+        assertSession(session);
         try{
           const payload=await readPayload(command);
+          assertSession(session);
           settingsResults.set(command,payload);
-          if(command===0x47)runtimeCurveEnabled=Boolean(payload[0]&0x01);
-        }catch(error){failed.set(command,error.message||String(error));settingsResults.set(command,null);}
+          if(command===0x47)recordOk(command,{payload});
+        }catch(error){
+          assertSession(session);
+          failed.add(command);settingsResults.set(command,null);
+        }
         renderReadback();await delay(BETWEEN_COMMANDS_MS);
       }
       // When the user connects directly on Settings, there may be no
       // Dashboard snapshot yet. Capture one using these Settings tables.
-      if(!configuredDDSRecovery?.words&&currentSession&&
+      if(!configuredDDSRecovery?.words&&
          [0x22,0x47,0x65,0x57,0x59].every(cmd=>settingsResults.get(cmd) instanceof Uint8Array))
-        await captureConfiguredDDSSnapshot(currentSession,settingsResults);
+        await captureConfiguredDDSSnapshot(session,settingsResults);
+      assertSession(session);
       renderReadback('dds');
     }
     function load(){
       if(loadPromise)return loadPromise;
       if(!currentSession?.ready||!port||readError){clearAllFields();updateControls();return Promise.resolve();}
       if(busy)return Promise.resolve();
+      const session=currentSession;
       busy=true;updateControls();clearAllFields();
       loadPromise=(async()=>{
         try{
           if(scanPromise)await scanPromise; // Drain an interrupted Dashboard scan.
-          await loadFieldsAfterRestore();
+          await loadSettingsFields(session);
           if(failed.size)toast(`${failed.size} Settings getter(s) failed; unavailable fields show N/A.`);
         }catch(error){toast('Settings read failed: '+(error.message||String(error)));}
-        finally{busy=false;loadPromise=null;updateControls();}
+        finally{loadPromise=null;finishOperation();}
       })();
       return loadPromise;
     }
@@ -2028,6 +2046,18 @@
       if(payload)render(payload);
       else if(settingsResults.has(command))fields.forEach(showUnavailable);
     }
+    function renderCalibrationSwitches(cfg,previous=null){
+      const flags=cfg?.[0]??null;
+      const switches=[[0x01,'calEnabledSwitch','calEnabledStatus'],[0x20,'calAverageSwitch','calAverageStatus']];
+      for(const [bit,button,status] of switches){
+        const checked=$(button).getAttribute('aria-checked')==='true';
+        const editing=previous&&checked!==Boolean(previous[0]&bit);
+        if(!editing)setSwitch(button,status,flags===null?null:Boolean(flags&bit));
+      }
+      const source=bytes=>bytes[0]&0x10?'one-wire':'adc';
+      if(!previous||document.querySelector('.source-choice.selected')?.dataset.source===source(previous))
+        setSource(cfg?source(cfg):null);
+    }
     function renderReadback(only=null){
       if(!only||only==='dds'){
         const [high,low,divisor]=['ddsBaseHigh','ddsBaseLow','offsetDivisor'].map($);
@@ -2043,17 +2073,7 @@
         showLoaded(0x3D,[divisor],payload=>showDeviceValue(divisor,String(signed32(payload))));
       }
       if(!only||only==='calibration'){
-        const cfg=settingsResults.get(0x47);
-        if(cfg){
-          const flags=cfg[0];
-          setSwitch('calEnabledSwitch','calEnabledStatus',Boolean(flags&0x01));
-          setSwitch('calAverageSwitch','calAverageStatus',Boolean(flags&0x20));
-          setSource(flags&0x10?'one-wire':'adc');
-        }else if(settingsResults.has(0x47)){
-          setSwitch('calEnabledSwitch','calEnabledStatus',null);
-          setSwitch('calAverageSwitch','calAverageStatus',null);
-          setSource(null);
-        }
+        if(settingsResults.has(0x47))renderCalibrationSwitches(settingsResults.get(0x47));
         const countPayload=settingsResults.get(0x65);
         const count=countPayload&&countPayload[0]===0?countPayload[1]:null;
         const valuesPayload=settingsResults.get(0x57),correctionPayload=settingsResults.get(0x59);
@@ -2153,14 +2173,15 @@
     }
 
     async function saveNvram(){
-      if(!port||readError||busy){toast('Connect to the device before backing up NVRAM.');return;}
+      if(deviceWritesBlocked){toast('Device state uncertain; reconnect before backing up NVRAM.');return;}
+      if(!currentSession?.ready||readError||busy||adjustBusy){toast('Connect to the device before backing up NVRAM.');return;}
       beginPrivateOperationHistory('Save NVRAM');
       busy=true;updateControls();
-      let handle=null,filename='fe_unknown_nvram.bin';
+      let handle=null;
       showNvramFeedback('Checking firmware and device serial number…');
       try{
         await ensureNvramFirmware();
-        filename=nvramDefaultFilename(await readPayload(0x61));
+        const filename=nvramDefaultFilename(await readPayload(0x61));
         // A backup must not silently substitute effective 0x22 words for
         // the EEPROM DDS pair. Abort before opening a save dialog if unknown.
         configuredDDSBytes();
@@ -2191,7 +2212,7 @@
       }catch(error){
         showNvramFeedback('NVRAM backup failed: '+error.message+'. No image was saved.','error');
         toast('NVRAM backup failed: '+error.message);
-      }finally{endPrivateOperationHistory();busy=false;updateControls();}
+      }finally{endPrivateOperationHistory();finishOperation();}
     }
     function extractNvramValue(image,field){
       // Matches Python extract_value: skip counter, erased records, and ambiguous empty text.
@@ -2259,13 +2280,13 @@
       deviceWritesBlocked=true;
       resetSettingsCache();
       results=new Map();diagnostics=new Map();
-      configuredDDSRecovery=null;runtimeCurveEnabled=null;
+      resetLiveSamples();
       adjustDirty=false;adjustNegativeZero=false;
       renderReport(buildReport(results));renderAdjust();
       updateControls();updateAdjustControls();
     }
     async function restoreNvramFile(file){
-      if(!port||readError||busy||deviceWritesBlocked){
+      if(!currentSession?.ready||readError||busy||adjustBusy||deviceWritesBlocked){
         toast('Connect and finish other Settings operations before restoring NVRAM.');return;
       }
       // F2: acquire exclusive ownership BEFORE file.arrayBuffer(), confirm(),
@@ -2301,9 +2322,11 @@
           if(!sameBytes(validateNvramRead(field,observed),value))
             throw Error(`${field.label}: device verification failed`);
           if(field.id==='dds_config'){
+            assertSession(session);
             const high=uintBE(value,0,4),low=uintBE(value,4,4);
             configuredDDSRecovery=configuredDDSFromWords([high,low],
               `Configured NVRAM FREQ0/FREQ1 verified during Restore NVRAM: 0x${hex8(high)} / 0x${hex8(low)}.`);
+            session.ddsWriteUnverified=false;
           }
           completed++;
         }
@@ -2322,14 +2345,7 @@
         if(attemptedWrites){
           if(!success)invalidateAfterPossibleWrite();
           try{
-            assertSession(session);
-            await loadFieldsAfterRestore();
-            assertSession(session);
-            const dashboardFailures=await refreshOtherPagesAfterSettingsSave();
-            assertSession(session);
-            const essential=[0x22,0x2D,0x3B,0x3D,0x47,0x65,0x57,0x59,0x3E];
-            const criticalFailure=essential.some(command=>dashboardFailures.includes('0x'+hex2(command)));
-            if(failed.size||criticalFailure)throw Error('Essential device readbacks are unavailable');
+            await reloadAfterWrite(session);
             deviceWritesBlocked=false;
             if(success)showNvramFeedback(`Restore verified: ${completed} records. Visible settings refreshed.`,'success');
             else showNvramFeedback(`Restore incomplete after ${completed} verified records. Current device values were reloaded; inspect before retrying.`,'error');
@@ -2340,7 +2356,7 @@
           }
         }
         endPrivateOperationHistory();
-        busy=false;updateControls();updateAdjustControls();
+        finishOperation();
       }
     }
 
@@ -2394,12 +2410,9 @@
       const match=(digits===8?HEX32:HEX16).exec(text);
       if(match){field.value='0x'+match[1].toUpperCase().padStart(digits,'0');clearError(field);}
     }
-    function validateHex(field,digits,required){
+    function validateHex(field,digits){
       const text=field.value.trim();
-      if(!text){
-        if(required){markError(field,`Required: ${digits*4}-bit hexadecimal value`);return false;}
-        clearError(field);return true;
-      }
+      if(!text){markError(field,`Required: ${digits*4}-bit hexadecimal value`);return false;}
       if(!(digits===8?HEX32:HEX16).test(text)){
         markError(field,`Enter 1–${digits} hex digits, optionally prefixed 0x`);return false;
       }
@@ -2413,7 +2426,7 @@
     function validateDDS(){
       const fields=[$('ddsBaseHigh'),$('ddsBaseLow'),$('offsetDivisor')];
       let errors=0;
-      for(const field of fields.slice(0,2))if(!validateHex(field,8,true))errors++;
+      for(const field of fields.slice(0,2))if(!validateHex(field,8))errors++;
       const divisor=fields[2],text=divisor.value.trim();
       if(!/^[0-9]+$/.test(text)||BigInt(text||'0')===0n||BigInt(text||'0')>0x7FFFFFFFn){
         markError(divisor,'Enter a decimal integer from 1 to 2147483647');errors++;
@@ -2455,7 +2468,7 @@
         pair.forEach(field=>{
           if(!field.value.trim()){
             markError(field,emptyValue&&emptyCorrection?'Gap: a later calibration point is populated':'Both Value and Correction are required for an active point');errors++;
-          }else if(!validateHex(field,4,true))errors++;
+          }else if(!validateHex(field,4))errors++;
         });
       });
       if(errors){
@@ -2465,10 +2478,6 @@
       }else clearFeedback('calibrationFeedback');
       return !errors;
     }
-    const CPLD_SELECTOR_BY_BASE=new Map([
-      [0x00,0x00],[0x20,0x01],[0x10,0x02],[0x31,0x04],
-      [0x32,0x08],[0x34,0x10],[0x38,0x20]
-    ]);
     function selectedPortB(){
       const field=$('cpldPortB'),match=/^(?:0x)?([0-9a-f]{1,2})$/i.exec(field.value.trim());
       return match?parseInt(match[1],16):null;
@@ -2512,10 +2521,13 @@
       // Firmware 0x21 directly writes those eight base bytes to NVRAM;
       // the immediate 0x22 readback can reflect uncorrected direct programming.
       if(!sameBytes(configuredDDSBytes(),target)){
+        const session=currentSession;
         await writeAndVerify(0x21,target,reply=>sameBytes(reply,target),'DDS high/low');
+        assertSession(session);
         configuredDDSRecovery=configuredDDSFromWords([high,low],
           `Configured NVRAM FREQ0/FREQ1 were verified after UART 0x21 write: 0x${hex8(high)} / 0x${hex8(low)}. `+
           'These known base words are shared by Dashboard, Settings and NVRAM backup.');
+        session.ddsWriteUnverified=false;
         changes++;
       }
       if(!sameBytes(settingsResults.get(0x3D),divisor)){
@@ -2524,9 +2536,10 @@
       return changes;
     }
     async function saveMisc(){
+      const target=USER_TEXT.map((_,i)=>$(`userText${i+1}`).value);
       let changes=0;
       for(let i=0;i<USER_TEXT.length;i++){
-        const [getter,setter]=USER_TEXT[i],value=$(`userText${i+1}`).value;
+        const [getter,setter]=USER_TEXT[i],value=target[i];
         if(value===asciiField(settingsResults.get(getter)))continue;
         const payload=asciiPayload(value);
         await writeAndVerify(setter,payload,reply=>asciiField(reply)===value,`User text ${i+1}`);
@@ -2570,7 +2583,7 @@
       return changes;
     }
     async function saveCpld(){
-      const value=selectedPortB();
+      const value=selectedPortB(),previous=settingsResults.get(0x47);
       let changed=0,actual=null;
       await withSerialLock(async session=>{
         // A fresh device read, as in cpld-config.py, avoids overwriting
@@ -2588,50 +2601,45 @@
       });
       settingsResults.set(0x47,actual);
       recordOk(0x47,{payload:actual});
+      renderCalibrationSwitches(actual,previous);
+      if(!changed)renderReport(buildReport(results));
       return changed;
     }
     const savers={dds:saveDDS,misc:saveMisc,calibration:saveCalibration,cpld:saveCpld};
     async function saveBlock(block){
       if(deviceWritesBlocked){toast('Device state uncertain; reconnect before writing again.');return;}
-      if(busy||!port||readError){toast('Connect and finish reading the device before saving.');return;}
+      if(busy||adjustBusy||!currentSession?.ready||readError){toast('Connect and finish reading the device before saving.');return;}
       if(!validators[block]()){
         toast('Validation failed. Correct the highlighted fields; nothing was sent.');return;
       }
       try{confirmedBaseline(block);}catch(error){showFeedback(block+'Feedback',error.message);toast(error.message);return;}
-      busy=true;settingsWriteAttempts=0;unverifiedDdsWrite=false;
+      const session=currentSession;
+      busy=true;settingsWriteAttempts=0;
       updateControls();toast(`Saving ${block}…`);
       try{
         const written=await savers[block]();
         renderReadback(block);
-        if(block==='calibration')renderReadback('cpld');
         clearFeedback(block+'Feedback');
-        if(written)await refreshDashboardOnSave();
-        toast(written?`${block.toUpperCase()} saved and verified (${written} write${written===1?'':'s'}).`:`${block.toUpperCase()}: no changes to save.`);
+        const failures=written?await refreshOtherPagesAfterSettingsSave(session):[];
+        const summary=written?`${block.toUpperCase()} saved and verified (${written} write${written===1?'':'s'}).`:`${block.toUpperCase()}: no changes to save.`;
+        toast(summary+(failures.length?' Dashboard refresh missed '+failures.map(cmd=>'0x'+hex2(cmd)).join(', ')+'.':''));
       }catch(error){
         // A setter may have been delivered even if its write or getter failed.
         // Getter reload helpers intentionally collect failures rather than throw,
         // so their completion ALONE cannot prove that state was recovered.
         const possiblyWritten=settingsWriteAttempts>0;
         if(possiblyWritten)invalidateAfterPossibleWrite();
-        let refreshed=false;
+        let recoveryError=null;
         try{
-          await loadFieldsAfterRestore();
-          const dashboardFailures=await refreshDashboardOnSave();
-          const essential=[0x22,0x2D,0x3B,0x3D,0x3E,0x47,0x53,0x65,0x57,0x59];
-          const missing=REQUIRED[block].some(command=>!(settingsResults.get(command) instanceof Uint8Array));
-          if(failed.size||missing||essential.some(command=>dashboardFailures.includes('0x'+hex2(command)))||
-             (block==='dds'&&!configuredDDSRecovery?.words)||unverifiedDdsWrite)
-            throw Error('Essential readback incomplete or configured DDS baseline uncertain');
-          refreshed=true;
+          await reloadAfterWrite(session);
           if(possiblyWritten)deviceWritesBlocked=false;
-        }catch(refreshError){
-          if(possiblyWritten)deviceWritesBlocked=true;
-          toast('Settings readback also failed: '+refreshError.message);
-        }
-        showFeedback(block+'Feedback',`Save incomplete: ${error.message||String(error)}. `+
-          (refreshed?'Current device values were reloaded; review before retrying.':'The device state may have changed; reconnect to re-read before retrying.'));
-        toast(`${block.toUpperCase()} save failed: ${error.message||String(error)}`);
-      }finally{busy=false;updateControls();updateAdjustControls();}
+        }catch(error){recoveryError=error;}
+        const detail=error.message||String(error);
+        showFeedback(block+'Feedback',`Save incomplete: ${detail}. `+
+          (recoveryError?`Recovery incomplete (${recoveryError.message}). Reconnect before retrying.`:
+            'Current device values were reloaded; review before retrying.'));
+        toast(`${block.toUpperCase()} save failed: ${detail}`);
+      }finally{finishOperation();}
     }
 
     document.querySelectorAll('[data-validate]').forEach(button=>{
@@ -2702,15 +2710,11 @@
       void retireSession(session,'Device unplugged. Reconnect the device to continue.');
     }
   });}
-  if(!('serial' in navigator)||!window.isSecureContext){
-    const notice=$('supportNotice');notice.classList.add('visible');
-    notice.textContent='Web Serial is unavailable here. Open this HTML file in a recent desktop Chromium browser (Chrome or Edge) using a secure context such as HTTPS or localhost. Local file access may also work, depending on the browser.';
-  }
   document.title=APP_NAME;
   $('appTitle').textContent=APP_NAME;
   $('aboutProduct').textContent=APP_NAME;
   $('aiAcknowledgement').textContent=`Application development assisted by OpenAI ${AI_MODEL_VERSION}.`;
-  renderReport(buildReport(results));renderCommandHistory();updateControls();renderAdjust();
+  renderReport(buildReport(results));renderCommandHistory();refreshConnectionControls();renderAdjust();
 
   </script>
 </body>
