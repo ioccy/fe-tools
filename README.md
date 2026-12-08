@@ -8,6 +8,9 @@ The repository brings together a browser-based serial dashboard, Python utilitie
 
 **[`fe-dashboard.html`](https://ioccy.github.io/fe-tools/Dashboard/fe-dashboard.html)** — a self-contained, offline dashboard that communicates over the browser's **Web Serial API** to read device information and measurements, adjust frequency and modify device settings.
 
+<img width="400" alt="Dashboard" src="https://github.com/user-attachments/assets/c6a2d9d5-d755-4bd3-89de-808378c25810" />
+<br><br>
+
 **[`DDS60_4_1_Technical_Reference.html`](https://ioccy.github.io/fe-tools/Reference/DDS60_4_1_Technical_Reference.html)** — a self-contained, offline technical reference. Provides commands catalog, NVRAM map, configuration and math reference.
 
 ## [Firmware](Firmware/)
